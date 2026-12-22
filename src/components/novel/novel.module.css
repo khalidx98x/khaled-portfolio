@@ -4504,3 +4504,10 @@
     line-height: 24px;
   }
 }
+
+/* ================= keep the hero line off the desk ================= */
+@media (min-width: 901px) and (max-width: 1799px) {
+  .heroCopy .lede {
+    max-width: 27vw;
+  }
+}
