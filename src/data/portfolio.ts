@@ -11,6 +11,7 @@ export type MetricItem = {
 export type ProjectItem = {
   id: string;
   title: string;
+  client?: string;
   brief: string;
   role: string;
   period: string;
@@ -109,6 +110,7 @@ export const portfolio = {
   projects: [
     {
       id: "design-system",
+      client: "Blink",
       title: "Design System for Event Management",
       brief:
         "Redesigned legacy dashboard modules into a unified, token-based system with reusable components, clearer layouts, and a consistent visual language across the platform. Integrated Claude into the workflow to audit screens, explore component variants, and speed up the shift from old layouts to the new system.",
@@ -118,7 +120,6 @@ export const portfolio = {
         { label: "AI-Powered Design Audits" },
         { label: "Token Guided Layout" },
         { label: "Reusable Components" },
-        { label: "30% Faster Delivery" },
         { label: "Unified Design Language" }
       ],
       media: {
@@ -129,6 +130,7 @@ export const portfolio = {
     },
     {
       id: "event-ops-app",
+      client: "Blink",
       title: "Event Ops App",
       brief:
         "Led the end-to-end design of Blink’s Event Ops App, a scalable operational product built for organizers managing complex on-site workflows. Turned early references into a system-led experience for attendees, VIPs, sessions, access, and event operations—used across SXSW, Super Bowl, and Sportico.",
@@ -146,14 +148,15 @@ export const portfolio = {
     },
     {
       id: "ticketing-commerce",
+      client: "Blink",
       title: "Event Ticketing & Badge Commerce",
       brief:
-        "Designed a white-label ticketing and badge-commerce experience within the Blink platform, used by SXSW across two event editions. Led the design of management workflows for orders, payment methods, promotions, coupons, badge management, fulfillment, and attendee access features.",
+        "Designed a white-label ticketing and badge-commerce experience within the Blink platform, used by SXSW London. Led the design of management workflows for orders, payment methods, promotions, coupons, badge management, fulfillment, and attendee access features.",
       role: "Product Designer",
       period: "Jun 2024 — Dec 2024",
       tags: [
-        { label: "£3M Ticket Sales" },
-        { label: "30K+ Badges Processed" }
+        { label: "35,000+ Ticket Sales at SXSW London 2025" },
+        { label: "White-Label Commerce" }
       ],
       media: {
         src: "/media/work/cards/ticketing-commerce.png",
@@ -162,6 +165,7 @@ export const portfolio = {
     },
     {
       id: "data-tables",
+      client: "Blink",
       title: "Building Configurable Data Tables",
       brief:
         "Designed Dynamic Tables for the Management Dashboard, turning static tables into flexible workspaces for complex event data. Integrated AI-powered workflows with Claude to explore solutions, prototype interactions, and speed up alignment.",
@@ -181,6 +185,7 @@ export const portfolio = {
     },
     {
       id: "solar-solutions",
+      client: "Ramo Power",
       title: "A Digital Product Hub for Solar Solutions",
       brief:
         "Designed Ramo Power’s product website to make a broad solar portfolio easier to explore across solutions, products, projects, and catalogue content. Created a clearer structure for solar furniture, integrated poles, lighting, and product detail pages—supported by consistent image specifications and SEO-ready content patterns.",
@@ -198,6 +203,7 @@ export const portfolio = {
     },
     {
       id: "z-learna",
+      client: "Z Learna",
       title: "Z Learna",
       brief:
         "Designed a story-led learning journey for Z Learna, helping students move from discovering the right service to trying classes and progressing with mentors, goals, and learning updates. Built around the Apply, Try, Fly framework to make education choices feel clearer, more motivating, and easier to continue.",
@@ -352,17 +358,15 @@ export const portfolio = {
   awards: {
     headline: "Award Winning System.",
     body: [
-      { text: "Directly contributed to Blink winning " },
-      { text: "Best Global Event System", strong: true },
-      { text: ". By architecting the " },
+      { text: "I worked on the platform behind Blink’s 2025 Event Tech Live Awards, including " },
+      { text: "Best Event App", strong: true },
+      { text: ". I designed parts of the " },
       { text: "management dashboard", strong: true },
-      { text: " and the dual-app ecosystem—the " },
+      { text: ", the " },
       { text: "organizer tool", strong: true },
       { text: " and the " },
       { text: "event app", strong: true },
-      {
-        text: "—I helped deliver a world-class experience recognized globally for its seamless orchestration and innovation at scale."
-      }
+      { text: "." }
     ],
     imagePaths: [
       "/media/awards/award1.avif",
