@@ -182,7 +182,7 @@ export function CaseStudyPage({ cs, homeHref }: { cs: CaseStudy; homeHref: strin
       {cs.held ? <p className={styles.held}>Local draft. This page is not part of the built site until Blink launches.</p> : null}
 
       <div className={styles.layout}>
-        <ChapterNav backHref="/preview/novel/case" chapters={nav} />
+        <ChapterNav backHref="/case" chapters={nav} />
 
         <main className={styles.main}>
           <header className={styles.hero}>
@@ -263,7 +263,7 @@ export function CaseStudyPage({ cs, homeHref }: { cs: CaseStudy; homeHref: strin
 
           <nav aria-label="What's next" className={styles.next} id="next">
             <span>Next case</span>
-            <Link className={styles.nextLink} href={`/preview/novel/case/${cs.next.slug}`}>
+            <Link className={styles.nextLink} href={`/case/${cs.next.slug}`}>
               {cs.next.label} →
             </Link>
             <Link className={novel.cbtn} data-sfx="RING!" href={`${homeHref}#contact`}>

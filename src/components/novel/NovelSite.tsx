@@ -1,12 +1,16 @@
-/* eslint-disable @next/next/no-img-element */
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { ComicDefs } from "@/components/comic/ComicDefs";
 import { ComicGuy } from "@/components/comic/ComicGuy";
 import type { ComicFrames } from "@/data/comic-preview";
 import { novel } from "@/data/novel-site";
-import { FloatNav, Header, ScrollFx } from "./Header";
-import { About, Award, Bag, BriefForm, CaseStrip, GitHubLog, Laptop, LinksFolder, Photos, Platforms, Playground, Stats } from "./Interactive";
-import { StyleImg } from "./StyleArt";
+import { BlankFile } from "@/components/room/BlankFile";
+import { Dock } from "@/components/room/Dock";
+import { DarkRoom } from "@/components/room/Hero";
+import { FilmPanels } from "@/components/room/Process";
+import roomStyles from "@/components/room/room.module.css";
+import { EventWall } from "./EventWall";
+import { Header, ScrollFx } from "./Header";
+import { About, Award, Bag, CaseStrip, GitHubLog, Laptop, LinksFolder, Photos, Playground, Stats } from "./Interactive";
 import styles from "./novel.module.css";
 
 export type NovelArt = {
@@ -47,28 +51,16 @@ function Doodle({ children, flip = false }: { children: ReactNode; flip?: boolea
 
 export function NovelSite({ frames, art }: { frames: ComicFrames; art: NovelArt }) {
   const n = novel;
-  const pose = (p: string) => frames.poses[p] ?? frames.poses.idle;
 
   return (
     <div className={styles.root} id="top">
       <Header logo={art.logo} />
 
       <main>
-        {/* ---------- hero ---------- */}
-        <section className={styles.hero} data-section="hero">
-          <div className={styles.heroArtWrap}>
-            <StyleImg alt="He leans in his studio: drawing tablet, consoles, game shelf and screens" className={styles.heroArt} fallback={art.hero} name="hero" />
-          </div>
-          <div className={styles.wrap}>
-            <div className={styles.heroCopy} data-reveal="">
-              <h1 className={styles.h1}>
-                {n.hero.title.map((line, i) => (
-                  <span key={line} style={{ "--i": i } as CSSProperties}>
-                    {line}
-                  </span>
-                ))}
-              </h1>
-              <p className={styles.lede}>{n.hero.sub}</p>
+        {/* ---------- hero: his room at night, from After hours ---------- */}
+        <section className={`${roomStyles.room} ${styles.heroRoom}`} data-section="hero" style={{ paddingBottom: 0 }}>
+          <DarkRoom
+            actions={
               <div className={styles.ctas}>
                 <a className={`${styles.cbtn} ${styles.cbtnBig}`} data-sfx="POW!" href={n.hero.primary.href}>
                   {n.hero.primary.label}
@@ -77,9 +69,8 @@ export function NovelSite({ frames, art }: { frames: ComicFrames; art: NovelArt 
                   {n.hero.secondary.label}
                 </a>
               </div>
-              <p className={styles.role}>{n.hero.role}</p>
-            </div>
-          </div>
+            }
+          />
         </section>
 
         <div className={styles.wrap}>
@@ -89,7 +80,6 @@ export function NovelSite({ frames, art }: { frames: ComicFrames; art: NovelArt 
               {n.stats.title}
             </h2>
             <Stats />
-            <p className={styles.footnote}>{n.stats.footnote}</p>
           </section>
 
           {/* ---------- the work ---------- */}
@@ -103,7 +93,7 @@ export function NovelSite({ frames, art }: { frames: ComicFrames; art: NovelArt 
           {/* ---------- platforms: a calm logo wall ---------- */}
           <section className={styles.section} data-section="platforms" id="platforms">
             <Chapter kicker={n.platforms.note} title={n.platforms.title} />
-            <Platforms />
+            <EventWall />
           </section>
         </div>
 
@@ -111,30 +101,8 @@ export function NovelSite({ frames, art }: { frames: ComicFrames; art: NovelArt 
           {/* ---------- how a case goes: a comic page from real work ---------- */}
           <section className={styles.section} data-section="story" id="story">
             <Chapter intro={n.story.intro} kicker={n.story.kicker} title={n.story.title} />
-            <div className={styles.sketchbook}>
-              <ol className={styles.steps}>
-                {n.story.panels.map((p, i) => {
-                  const f = pose(p.pose);
-                  return (
-                    <li className={styles.step} data-reveal="" key={p.k} style={{ "--i": i % 3 } as CSSProperties}>
-                      <span aria-hidden="true" className={styles.stepNo}>
-                        {p.k}
-                      </span>
-                      <div className={styles.stepBody}>
-                        <h3 className={styles.stepTitle}>{p.t}</h3>
-                        <p>{p.cap}</p>
-                      </div>
-                      <figure className={styles.stepShot}>
-                        <img alt="" loading="lazy" src={p.img} />
-                      </figure>
-                      <img alt="" className={styles.stepGuy} loading="lazy" src={f.src} style={{ "--h": (f.h / f.unit).toFixed(2) } as CSSProperties} />
-                      <span aria-hidden="true" className={styles.stepSfx}>
-                        {p.sfx}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ol>
+            <div className={styles.film}>
+              <FilmPanels />
             </div>
           </section>
 
@@ -169,7 +137,7 @@ export function NovelSite({ frames, art }: { frames: ComicFrames; art: NovelArt 
           <section className={styles.section} data-section="photos" id="photos">
             <Chapter intro={n.photos.intro} kicker={n.photos.kicker} title={n.photos.title} />
             <Photos />
-            <Doodle flip>{"files go in public/media/photos/"}</Doodle>
+            {n.photos.items.length === 0 ? <Doodle flip>{"files go in public/media/photos/"}</Doodle> : null}
           </section>
 
           {/* ---------- the playground ---------- */}
@@ -185,27 +153,15 @@ export function NovelSite({ frames, art }: { frames: ComicFrames; art: NovelArt 
             <LinksFolder />
           </section>
 
-          {/* ---------- contact ---------- */}
-          <section className={`${styles.section} ${styles.contact}`} data-section="contact" id="contact">
-            <div className={styles.contactPage} data-reveal="">
-              <div>
-                <p className={styles.tag}>{n.contact.kicker}</p>
-                <h2 className={styles.h2}>{n.contact.title}</h2>
-                <p className={styles.intro}>{n.contact.intro}</p>
-                <p aria-hidden="true" className={styles.theEnd}>
-                  {n.contact.end}
-                </p>
-              </div>
-              <div className={styles.phoneFrame}>
-                <span aria-hidden="true" className={styles.phoneTop} />
-                <BriefForm />
-              </div>
-            </div>
-          </section>
         </div>
+
+        {/* ---------- contact: the blank file on the table ---------- */}
+        <section className={styles.contactFile} data-section="contact" id="contact">
+          <BlankFile />
+        </section>
       </main>
 
-      <FloatNav />
+      <Dock nav={n.nav} top />
       <ScrollFx />
       <ComicGuy beats={n.beats} bonks={n.bonks} contentWidth={1160} drag={n.drag} frames={frames} hideOn={HIDE_ON} sound />
       <ComicDefs />

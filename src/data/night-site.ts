@@ -10,7 +10,7 @@ const A = "/media/night/";
 const file = (slug: string, thumb: string) => {
   const c = caseStudies.find((x) => x.slug === slug);
   if (!c) throw new Error(`night-site: no case called ${slug}`);
-  return { slug, title: c.title, summary: c.summary, thumb: `/media/novel/thumbs/${thumb}.webp`, href: `/preview/novel/case/${slug}` };
+  return { slug, title: c.title, summary: c.summary, thumb: `/media/novel/thumbs/${thumb}.webp`, href: `/case/${slug}` };
 };
 
 export const night = {

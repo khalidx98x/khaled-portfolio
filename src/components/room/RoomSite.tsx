@@ -12,6 +12,7 @@ import { play, setSound, soundOn } from "@/components/novel/sfx";
 import { novel } from "@/data/novel-site";
 import { room } from "@/data/room-site";
 import { About } from "./About";
+import { BlankFile } from "./BlankFile";
 import { Cases } from "./Cases";
 import { Dock } from "./Dock";
 import { Hero } from "./Hero";
@@ -71,18 +72,7 @@ function Achievements() {
 function Contact() {
   const pick = usePick("contact");
   return pick === 0 ? (
-    <div className={styles.contactTable} style={{ backgroundImage: `url(${room.art.table})` }}>
-      <div className={styles.blankFile}>
-        <div className={styles.blankHead}>
-          <p className={styles.typed}>{room.contact.fileNo}</p>
-          <p className={styles.typed}>{room.contact.client}</p>
-          <span aria-hidden="true" className={styles.stamp}>still open</span>
-        </div>
-        <h2 className={styles.h2}>{n.contact.title}</h2>
-        <p>{n.contact.intro}</p>
-        <BriefForm />
-      </div>
-    </div>
+    <BlankFile />
   ) : (
     <div className={styles.contactPhone}>
       <div>
@@ -158,7 +148,6 @@ export function RoomSite() {
             <OptionBar section="stats" />
             <Head title={n.stats.title} />
             <Achievements />
-            <p className={styles.fine}>{n.stats.footnote}</p>
           </section>
 
           <section className={styles.wide} data-section="cases" id="cases">

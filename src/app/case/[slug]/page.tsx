@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: cs ? `${cs.title}, ${cs.client} | Khaled Abdalqader` : "Case study",
     description: cs?.summary,
-    robots: { index: false, follow: false }
+    alternates: { canonical: `/case/${cs?.slug ?? ""}` }
   };
 }
 
@@ -24,7 +24,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
   if (!cs) notFound();
   return (
     <div className={novelFonts}>
-      <CaseStudyPage cs={cs} homeHref="/preview/novel" />
+      <CaseStudyPage cs={cs} homeHref="/" />
     </div>
   );
 }

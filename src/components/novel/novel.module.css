@@ -3,23 +3,24 @@
    Day by default; the rope flips html[data-novel-mode]. */
 
 .root {
-  --paper: #f1e6d0;
-  --paper-hi: #fbf5e8;
-  --card: #fffaf0;
-  --ink: #1d1814;
-  --ink-soft: #5b4f45;
-  --accent: #e0642a;
-  --accent-2: #9c3b22;
-  --cool: #3f7a77;
+  --paper: #f4f2ed;
+  --paper-hi: #fbfaf7;
+  --card: #ffffff;
+  --ink: #161514;
+  --ink-soft: #5e5b57;
+  --accent: #d42a2a;
+  --on-accent: #fbf5e8;--accent-2: #9c3b22;
+  --cool: #161514;
   --gold: #f2b544;
-  --dot: rgb(29 24 20 / 0.1);
+  --dot: rgb(22 21 20 / 0.07);
   --line: 3px solid var(--ink);
   --hard: 6px 6px 0 var(--ink);
   --display: var(--font-marker), system-ui, sans-serif;
-  --head: var(--font-sketch), var(--font-body), system-ui, sans-serif;
+  /* the After hours lettering: bubbly sticker heads, a clean hand print for the rest */
+  --head: var(--font-zine-head), var(--font-body), system-ui, sans-serif;
   --head-w: 400;
   --h1: var(--head);
-  --hand: var(--font-hand), var(--font-marker), cursive;
+  --hand: var(--font-zine-body), var(--font-hand), cursive;
   --poster: var(--font-poster), Impact, sans-serif;
   /* paper objects (folders, polaroids, notes) share these so a style can retint them */
   --obj-ink: #1d1814;
@@ -33,58 +34,40 @@
   --doodle-r: 14px 22px 12px 26px / 24px 12px 26px 14px;
   --radius: 12px;
   --wrap: 1160px;
+  /* the button tokens, kept by name so the dark opening can use the same buttons as the rest of the page */
+  --btn-accent: var(--accent);
+  --btn-ink: var(--obj-ink);
+  --btn-paper: var(--paper-hi);
+  --btn-gold: var(--gold);
+  --btn-bd: var(--bd);
+  --btn-on-accent: var(--on-accent);
   min-height: 100vh;
   overflow-x: clip;
   background:
     radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 1.5px) 0 0 / 7px 7px,
     var(--paper);
   color: var(--ink);
-  font-family: var(--font-body), system-ui, sans-serif;
-  font-size: 17px;
-  line-height: 1.55;
+  font-family: var(--font-zine-body), var(--font-body), system-ui, sans-serif;
+  font-size: 19px;
+  line-height: 1.5;
   transition: background-color 0.5s, color 0.5s;
-}
-
-:global(html[data-novel-font="marker"]) .root { --head: var(--font-marker), system-ui, sans-serif; --head-w: 400; --h1: var(--head); }
-:global(html[data-novel-font="clean"]) .root { --head: var(--font-head), var(--font-body), system-ui, sans-serif; --head-w: 800; --h1: var(--head); }
-
-/* Ink & red: black and white paper, one red pen */
-:global(html[data-novel-theme="ink"]) .root {
-  --paper: #f4f2ed;
-  --paper-hi: #fbfaf7;
-  --card: #ffffff;
-  --ink: #161514;
-  --ink-soft: #5e5b57;
-  --accent: #d42a2a;
   --accent-2: #a81e1e;
-  --cool: #161514;
-  --dot: rgb(22 21 20 / 0.07);
 }
-:global(html[data-novel-theme="ink"][data-novel-mode="dark"]) .root {
+
+
+
+:global(html[data-novel-mode="dark"]) .root {
+  --btn-ink: var(--ink);
   --paper: #121212;
   --paper-hi: #1b1b1b;
   --card: #222;
   --ink: #f1efea;
   --ink-soft: #b3afa8;
-  --accent: #ff4a3d;
+  --accent-2: color-mix(in srgb, var(--accent) 55%, #fff);
   --cool: #f1efea;
   --dot: rgb(241 239 234 / 0.05);
-}
-:global(html[data-novel-theme="red"]) .root { --accent: #e4322b; --accent-2: #a3161a; }
-:global(html[data-novel-theme="blue"]) .root { --accent: #2f6bff; --accent-2: #1d3fa8; }
-:global(html[data-novel-theme="violet"]) .root { --accent: #7b4dff; --accent-2: #4b25b5; }
-:global(html[data-novel-theme="lime"]) .root { --accent: #9bd400; --accent-2: #4d7300; }
-:global(html[data-novel-theme="pink"]) .root { --accent: #ff4f9a; --accent-2: #b3175c; }
-
-:global(html[data-novel-mode="dark"]) .root {
-  --paper: #16120e;
-  --paper-hi: #211b16;
-  --card: #2a231d;
-  --ink: #f3e7d2;
-  --ink-soft: #c2b39e;
-  --accent-2: color-mix(in srgb, var(--accent) 55%, #fff);
-  --cool: #7fb7b2;
-  --dot: rgb(243 231 210 / 0.06);
+  --accent: #ff4a3d;
+  --on-accent: #1d1814;
 }
 
 .root :focus-visible {
@@ -166,7 +149,6 @@
   font-size: clamp(36px, 4.6vw, 60px);
   line-height: 1;
   color: var(--ink);
-  text-shadow: 3px 3px 0 var(--accent);
   transform: skewY(var(--lean, 0deg));
   transform-origin: 0 50%;
 }
@@ -175,7 +157,6 @@
   margin: 0 0 22px;
   font-size: 30px;
   color: var(--ink);
-  text-shadow: 2px 2px 0 var(--accent);
 }
 
 .h3 {
@@ -267,10 +248,10 @@
   gap: 8px;
   padding: 10px 20px;
   background: var(--accent);
-  color: var(--obj-ink) !important;
-  border: var(--bd) solid var(--obj-ink);
+  color: var(--on-accent, var(--obj-ink)) !important;
+  border: var(--bd) solid var(--btn-ink);
   border-radius: var(--btn-r, 4px);
-  box-shadow: var(--btn-shadow, 5px 5px 0 var(--obj-ink));
+  box-shadow: var(--btn-shadow, 5px 5px 0 var(--btn-ink));
   font-family: var(--head);
   font-size: 17px;
   font-weight: var(--head-w);
@@ -301,7 +282,7 @@
 
 .cbtn:hover {
   transform: translate(-2px, -2px) rotate(-1.5deg);
-  box-shadow: 8px 8px 0 #1d1814;
+  box-shadow: 8px 8px 0 var(--btn-ink);
 }
 
 .cbtn:hover::after,
@@ -312,14 +293,14 @@
 
 .cbtn:active {
   transform: translate(4px, 4px);
-  box-shadow: 1px 1px 0 #1d1814;
+  box-shadow: 1px 1px 0 var(--btn-ink);
 }
 
 .cbtn:disabled {
   cursor: default;
   opacity: 0.5;
   transform: none;
-  box-shadow: 3px 3px 0 #1d1814;
+  box-shadow: 3px 3px 0 var(--btn-ink);
 }
 
 .cbtn:disabled::after {
@@ -329,8 +310,8 @@
 .cbtnGhost {
   background: var(--paper-hi);
   color: var(--ink) !important;
-  border-color: var(--ink);
-  box-shadow: 5px 5px 0 var(--ink);
+  border-color: var(--btn-ink);
+  box-shadow: 5px 5px 0 var(--btn-ink);
 }
 
 .cbtnAlt {
@@ -346,7 +327,7 @@
 .cbtnSmall {
   padding: 7px 14px;
   font-size: 15px;
-  box-shadow: var(--btn-shadow-sm, 3px 3px 0 var(--obj-ink));
+  box-shadow: var(--btn-shadow-sm, 3px 3px 0 var(--btn-ink));
 }
 
 /* ================= header ================= */
@@ -527,91 +508,16 @@
 }
 
 /* colour themes */
-.themes {
-  position: relative;
-}
 
-.themeMenu {
-  position: absolute;
-  top: calc(100% + 12px);
-  right: -8px;
-  z-index: 50;
-  display: grid;
-  gap: 8px;
-  width: 240px;
-  padding: 12px;
-  background: var(--card);
-  border: var(--line);
-  border-radius: 10px;
-  box-shadow: var(--hard);
-  animation: popUp 0.2s cubic-bezier(0.34, 1.6, 0.5, 1);
-}
 
-.themeLabel {
-  margin: 0;
-  font-family: var(--hand);
-  font-size: 15px;
-  font-weight: 700;
-}
 
-.swatches {
-  display: grid;
-  grid-template-columns: repeat(4, 40px);
-  gap: 8px;
-}
 
-.swatches button {
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  background: var(--sw);
-  border: 3px solid var(--ink);
-  border-radius: 50%;
-  cursor: pointer;
-}
 
-.swatches button[data-id="ink"] {
-  background: linear-gradient(135deg, #161514 0 50%, #f4f2ed 50% 100%);
-  box-shadow: inset 0 0 0 5px transparent;
-  position: relative;
-}
 
-.swatches button[data-id="ink"]::after {
-  content: "";
-  position: absolute;
-  right: 3px;
-  bottom: 3px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: #d42a2a;
-}
 
-.swatches button[aria-pressed="true"] {
-  box-shadow: 0 0 0 3px var(--card), 0 0 0 6px var(--ink);
-}
 
-.fontOpts {
-  display: grid;
-  gap: 6px;
-}
 
-.fontOpts button {
-  min-height: 40px;
-  padding: 4px 10px;
-  background: transparent;
-  color: var(--ink);
-  border: 2px solid var(--ink);
-  border-radius: 8px;
-  font-size: 20px;
-  text-align: left;
-  cursor: pointer;
-}
 
-.fontOpts button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--paper-hi);
-}
 
 .brandLogo {
   width: 40px;
@@ -819,6 +725,29 @@
   overflow: hidden;
   border-bottom: var(--line);
   isolation: isolate;
+}
+
+/* the opening from After hours: his room at night. The copy lines up with the sections below and may cover a bit of the desk */
+.heroRoom {
+  --copy-x: max(16px, calc((100% - var(--wrap)) / 2));
+  --copy-w: 560px;
+  --stage-h: min(calc(100svh - 72px), 900px);
+  color: #f6ecd9;
+  border-bottom: var(--line);
+}
+
+/* the same comic buttons as the header, on top of the dark room */
+.heroRoom .ctas {
+  --accent: var(--btn-accent);
+  --on-accent: var(--btn-on-accent);
+  --btn-ink: #f6ecd9;
+  --ink: #f6ecd9;
+  --paper-hi: #1a1714;
+  --gold: var(--btn-gold);
+  --bd: var(--btn-bd);
+  --btn-r: 4px;
+  --btn-shadow: 5px 5px 0 var(--btn-ink);
+  margin-top: 0;
 }
 
 .heroArtWrap {
@@ -1273,7 +1202,9 @@
 .folderBtn {
   position: relative;
   display: grid;
+  align-content: start;
   width: 100%;
+  height: 100%; /* every folder on the shelf is the same height */
   padding: 16px 16px 18px;
   background:
     radial-gradient(circle at 1px 1px, rgb(90 60 20 / 0.12) 1px, transparent 1.5px) 0 0 / 6px 6px,
@@ -1310,10 +1241,7 @@
 .folderPrints {
   position: relative;
   display: block;
-}
-
-.folderPrints[data-pair="true"] {
-  padding-top: 34px;
+  padding-top: 34px; /* same room for the back print on every folder, so the photos line up */
 }
 
 .folderBack {
@@ -1863,6 +1791,56 @@
 
 .path span {
   color: var(--ink-soft);
+}
+
+/* find me: LinkedIn, resume, email, phone */
+.findMe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.findMe > span {
+  margin-right: 4px;
+  font-family: var(--hand);
+  font-size: 18px;
+  color: var(--pen);
+}
+
+.findMe a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  background: var(--card);
+  color: var(--ink);
+  border: var(--bd2) solid var(--btn-ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--btn-ink);
+  font-family: var(--head);
+  font-size: 17px;
+  text-decoration: none;
+  transition: transform 0.14s, box-shadow 0.14s;
+}
+
+.findMe a small {
+  font-family: var(--hand);
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.findMe a:hover,
+.findMe a:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--btn-ink);
+}
+
+.findMe a:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--btn-ink);
 }
 
 .yearsNote,
@@ -2479,8 +2457,13 @@
 .printBlank {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
+}
+
+/* empty frames stay landscape so the wall doesn't tower before the photos exist */
+.prints[data-empty="true"] .printBlank {
+  aspect-ratio: 4 / 3;
 }
 
 .printBlank {
@@ -2699,6 +2682,20 @@
   padding-bottom: 150px;
 }
 
+/* the blank file from After hours sits on the dark table, full width */
+.contactFile {
+  --panels-w: 100%;
+  margin-top: 110px;
+  border-top: var(--line);
+}
+.contactFile h2 {
+  font-family: var(--head);
+}
+
+.film {
+  --panels-w: 100%;
+}
+
 .contactPage {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -2786,56 +2783,12 @@
    Tokens first, then the handful of surfaces that need a different shape.
    ===================================================================== */
 
-.styleOpts {
-  display: grid;
-  gap: 6px;
-}
 
-.styleOpts button {
-  display: grid;
-  grid-template-columns: 22px 1fr;
-  column-gap: 10px;
-  align-items: center;
-  min-height: 44px;
-  padding: 4px 10px;
-  background: transparent;
-  color: var(--ink);
-  border: 2px solid var(--ink);
-  border-radius: 8px;
-  text-align: left;
-  cursor: pointer;
-}
 
-.styleOpts button::before {
-  content: "";
-  grid-row: span 2;
-  width: 22px;
-  height: 22px;
-  background: var(--sw);
-  border: 2px solid var(--ink);
-  border-radius: 50%;
-}
 
-.styleOpts b {
-  font-family: var(--head);
-  font-weight: var(--head-w);
-  font-size: 17px;
-  line-height: 1.1;
-}
 
-.styleOpts small {
-  font-size: 12px;
-  opacity: 0.75;
-}
 
-.styleOpts button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--paper-hi);
-}
 
-.styleOpts button[aria-pressed="true"]::before {
-  border-color: var(--paper-hi);
-}
 
 :global(html[data-novel-swap]) .root {
   animation: swapIn 0.55s ease-out;
@@ -2857,7 +2810,7 @@
   --ink: #1b1a17;
   --ink-soft: #5a5548;
   --accent: #ffbe1f;
-  --accent-2: #1b1a17;
+  --on-accent: #1d1814;--accent-2: #1b1a17;
   --cool: #1b1a17;
   --gold: #ffbe1f;
   --dot: transparent;
@@ -3084,7 +3037,7 @@
   --ink: #2f2016;
   --ink-soft: #6b5842;
   --accent: #a8262a;
-  --accent-2: #7a1a1d;
+  --on-accent: #fbf5e8;--accent-2: #7a1a1d;
   --cool: #4e6b5a;
   --gold: #b8923f;
   --dot: transparent;
@@ -3124,7 +3077,7 @@
   --ink: #e8dcc2;
   --ink-soft: #b8a88c;
   --accent: #c8322e;
-  --accent-2: #e07b6a;
+  --on-accent: #fbf5e8;--accent-2: #e07b6a;
   --gold: #d2a85a;
   --obj-ink: #e8dcc2;
   --obj-paper: #2a2119;
@@ -3403,7 +3356,7 @@
   --ink: #1a1a2a;
   --ink-soft: #4b4a5c;
   --accent: #c8322e;
-  --accent-2: #1f2a6b;
+  --on-accent: #fbf5e8;--accent-2: #1f2a6b;
   --cool: #1f2a6b;
   --gold: #e0a53a;
   --dot: rgb(31 42 107 / 0.14);
@@ -3441,7 +3394,7 @@
   --ink: #f3e4c3;
   --ink-soft: #c9bfa6;
   --accent: #ff5a4e;
-  --accent-2: #e0a53a;
+  --on-accent: #1d1814;--accent-2: #e0a53a;
   --gold: #e0a53a;
   --dot: rgb(243 228 195 / 0.1);
   --obj-ink: #f3e4c3;
@@ -3702,7 +3655,7 @@
   --ink: #3d2512;
   --ink-soft: #7a5634;
   --accent: #c9581f;
-  --accent-2: #8f4414;
+  --on-accent: #1d1814;--accent-2: #8f4414;
   --cool: #5c6f45;
   --gold: #e8a53a;
   --dot: transparent;
@@ -3743,7 +3696,7 @@
   --ink: #fbe9b9;
   --ink-soft: #d8b98a;
   --accent: #f0a24b;
-  --accent-2: #f5c57a;
+  --on-accent: #1d1814;--accent-2: #f5c57a;
   --line: 2px solid rgb(251 233 185 / 0.2);
   --obj-ink: #fbe9b9;
   --obj-paper: #4a3018;
@@ -4509,5 +4462,129 @@
 @media (min-width: 901px) and (max-width: 1799px) {
   .heroCopy .lede {
     max-width: 27vw;
+  }
+}
+
+/* ================= the event wall (passes pinned on the After hours wall) ================= */
+
+.eventWall {
+  height: clamp(640px, 58vw, 900px);
+  margin-top: 26px;
+  border: var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--hard);
+}
+
+.wallPasses {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* every pass and the note hang from one red pin */
+.wallPasses > li {
+  position: absolute;
+  z-index: 1;
+  left: var(--x);
+  top: var(--y);
+  width: clamp(168px, 17vw, 250px);
+  margin: 0;
+  transform: translate(-50%, -50%) rotate(var(--t));
+  box-shadow: 0 14px 28px rgb(0 0 0 / 0.55);
+  filter: brightness(0.86);
+  transition: transform 0.4s cubic-bezier(0.22, 0.8, 0.24, 1), filter 0.3s;
+}
+
+.wallPasses > li::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -7px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  background: radial-gradient(circle at 35% 30%, #ff9a88, #c8281c 60%, #7a130b);
+  border-radius: 50%;
+  box-shadow: 2px 5px 4px rgb(0 0 0 / 0.5);
+}
+
+.wallPasses > li:hover {
+  z-index: 5;
+  filter: brightness(1.05);
+  transform: translate(-50%, -50%) rotate(0deg) scale(1.12);
+}
+
+.wallPasses .pass {
+  padding: 30px 16px 18px;
+}
+
+.wallPasses .passLogo {
+  font-size: 22px;
+}
+
+.wallPasses .clientNote {
+  width: clamp(190px, 19vw, 260px);
+  padding: 20px 22px 16px;
+  background: var(--kraft);
+  color: var(--obj-ink);
+  border: var(--bd2) solid var(--obj-ink);
+  border-radius: 6px;
+}
+
+.wallPasses .clientNote ul {
+  margin: 8px 0 0;
+}
+
+.wallPasses .clientNote li {
+  position: static;
+  width: auto;
+  margin: 0;
+  transform: none;
+  box-shadow: none;
+  filter: none;
+}
+
+.wallPasses .clientNote li::before {
+  display: inline-block;
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0 8px 0 0;
+  background: none;
+  box-shadow: none;
+}
+
+@media (max-width: 760px) {
+  .eventWall {
+    height: auto;
+    padding: 150px 14px 0;
+    background-size: auto 520px;
+    background-repeat: no-repeat;
+    background-position: 50% 0;
+  }
+  .eventWall::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 300px, #0b1114 515px);
+  }
+  .wallPasses {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px 16px;
+  }
+  .wallPasses > li,
+  .wallPasses > li:hover {
+    position: static;
+    width: auto;
+    transform: rotate(calc(var(--t) * 0.6));
+    filter: none;
+  }
+  .wallPasses .clientNote {
+    grid-column: 1 / -1;
+    width: auto;
   }
 }

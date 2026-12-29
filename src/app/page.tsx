@@ -1,40 +1,32 @@
-import { Awards } from "@/components/Awards";
-import { Clients } from "@/components/Clients";
-import { Contact } from "@/components/Contact";
-import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import { Stack } from "@/components/Stack";
-import { Work } from "@/components/Work";
-import { portfolio } from "@/data/portfolio";
+import type { Metadata } from "next";
+import { NovelSite } from "@/components/novel/NovelSite";
+import { novelFonts } from "@/components/novel/fonts";
+import { novelFrames as frames } from "@/components/novel/frames";
 
-export default function Home() {
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+const C = "/media/novel/covers/";
+
+export default function HomePage() {
   return (
-    <>
-      <Header name={portfolio.person.name} nav={portfolio.nav} />
-      <main id="top">
-        <Hero
-          headlineLines={portfolio.hero.headlineLines}
-          subtitle={portfolio.hero.subtitle}
-          typewriterWords={portfolio.hero.typewriterWords}
-        />
-
-        <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
-          <Clients logoSets={portfolio.logoSets} />
-        </div>
-
-        <Work projects={portfolio.projects} />
-
-        <Awards award={portfolio.awards} />
-        <Stack categories={portfolio.stackCategories} />
-      </main>
-      <Contact
-        capabilities={portfolio.footer.capabilities}
-        email={portfolio.footer.email}
-        intro={portfolio.footer.intro}
-        introTitle={portfolio.footer.introTitle}
-        location={portfolio.footer.location}
-        portraitPath={portfolio.footer.portraitPath}
+    <div className={novelFonts}>
+      <NovelSite
+        art={{
+          hero: "/media/novel/hero-v2.webp",
+          office: "/media/novel/office.webp",
+          trophy: "/media/novel/trophy.webp",
+          logo: "/media/novel/logo-avatar.webp",
+          covers: {
+            tix: `${C}tix.webp`,
+            ds: `${C}ds.webp`,
+            merge: `${C}merge.webp`,
+            oha: `${C}oha.webp`,
+            ops: `${C}ops.webp`,
+            solar: `${C}solar.webp`
+          }
+        }}
+        frames={frames}
       />
-    </>
+    </div>
   );
 }

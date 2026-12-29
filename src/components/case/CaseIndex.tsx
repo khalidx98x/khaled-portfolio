@@ -27,7 +27,7 @@ export function CaseIndex({ cases, homeHref }: { cases: CaseStudy[]; homeHref: s
             <ul>
               {g.items.map((c) => (
                 <li key={c.slug}>
-                  <Link className={styles.item} href={`/preview/novel/case/${c.slug}`}>
+                  <Link className={styles.item} href={`/case/${c.slug}`}>
                     <span>{c.client}</span>
                     <b>{c.title}</b>
                     <span>{c.held ? "Local only" : c.status}</span>

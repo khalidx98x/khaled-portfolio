@@ -10,24 +10,7 @@ import {
 import { novel, type QuestId } from "@/data/novel-site";
 import { complete, doneQuests, XP_MAX, xpOf } from "./quests";
 import { Rope } from "./Rope";
-import {
-  applyFont,
-  applyMode,
-  applyStyle,
-  applyTheme,
-  FONTS,
-  play,
-  savedFont,
-  savedStyle,
-  savedTheme,
-  setSound,
-  soundOn,
-  STYLES,
-  THEMES,
-  type FontId,
-  type StyleId,
-  type ThemeId,
-} from "./sfx";
+import { applyMode, play } from "./sfx";
 import { StyleImg } from "./StyleArt";
 import styles from "./novel.module.css";
 
@@ -205,125 +188,12 @@ export function Quests() {
   );
 }
 
-/** Try the site in another colour or headline font. Choices are remembered. */
-function ThemePicker() {
-  const [open, setOpen] = useState(false);
-  const [theme, setTheme] = useState<ThemeId>("ink");
-  const [font, setFont] = useState<FontId>("sketch");
-  const [style, setStyle] = useState<StyleId>("ink");
-  useEffect(() => {
-    const t = savedTheme();
-    const f = savedFont();
-    const st = savedStyle();
-    applyTheme(t);
-    applyFont(f);
-    applyStyle(st);
-    const id = requestAnimationFrame(() => {
-      setTheme(t);
-      setFont(f);
-      setStyle(st);
-    });
-    return () => cancelAnimationFrame(id);
-  }, []);
-  return (
-    <div className={styles.themes}>
-      <button
-        aria-expanded={open}
-        aria-label="Change colours and fonts"
-        className={styles.iconBtn}
-        onClick={() => setOpen((o) => !o)}
-        type="button"
-      >
-        <Icon name="palette" />
-      </button>
-      {open ? (
-        <div className={styles.themeMenu}>
-          <p className={styles.themeLabel}>Style</p>
-          <div
-            aria-label="Site styles"
-            className={styles.styleOpts}
-            role="group"
-          >
-            {STYLES.map((s) => (
-              <button
-                aria-pressed={style === s.id}
-                data-id={s.id}
-                key={s.id}
-                onClick={() => {
-                  applyStyle(s.id);
-                  setStyle(s.id);
-                  play("flip");
-                }}
-                style={{ "--sw": s.swatch } as CSSProperties}
-                type="button"
-              >
-                <b>{s.label}</b>
-                <small>{s.hint}</small>
-              </button>
-            ))}
-          </div>
-          {style === "ink" ? (
-            <>
-              <p className={styles.themeLabel}>Colour</p>
-              <div
-                aria-label="Colour themes"
-                className={styles.swatches}
-                role="group"
-              >
-                {THEMES.map((t) => (
-                  <button
-                    aria-label={t.label}
-                    aria-pressed={theme === t.id}
-                    data-id={t.id}
-                    key={t.id}
-                    onClick={() => {
-                      applyTheme(t.id);
-                      setTheme(t.id);
-                      play("pop");
-                    }}
-                    style={{ "--sw": t.swatch } as CSSProperties}
-                    title={t.label}
-                    type="button"
-                  />
-                ))}
-              </div>
-              <p className={styles.themeLabel}>Headlines</p>
-              <div
-                aria-label="Headline fonts"
-                className={styles.fontOpts}
-                role="group"
-              >
-                {FONTS.map((f) => (
-                  <button
-                    aria-pressed={font === f.id}
-                    key={f.id}
-                    onClick={() => {
-                      applyFont(f.id);
-                      setFont(f.id);
-                      play("tick");
-                    }}
-                    style={{ fontFamily: f.css }}
-                    type="button"
-                  >
-                    {f.label}
-                  </button>
-                ))}
-              </div>
-            </>
-          ) : null}
-        </div>
-      ) : null}
-    </div>
-  );
-}
-
 export function Header({
   brandHref = "#top",
   hireHref = "#contact",
   logo,
 }: { brandHref?: string; hireHref?: string; logo?: string } = {}) {
   const [dark, setDark] = useState(false);
-  const [sound, setSoundState] = useState(true);
   const darkRef = useRef(false);
 
   useEffect(() => {
@@ -332,7 +202,6 @@ export function Header({
     darkRef.current = d;
     const id = requestAnimationFrame(() => {
       setDark(d);
-      setSoundState(soundOn());
     });
     const onMode = (e: Event) => {
       const isDark = (e as CustomEvent<string>).detail === "dark";
@@ -352,12 +221,6 @@ export function Header({
   }, []);
   const pulled = useCallback(() => complete("cord"), []);
 
-  const toggleSound = () => {
-    const next = !sound;
-    setSoundState(next);
-    setSound(next);
-    if (next) play("pop");
-  };
 
   return (
     <header className={styles.header}>
@@ -389,16 +252,6 @@ export function Header({
         </span>
       </a>
       <div className={styles.headerTools}>
-        <ThemePicker />
-        <button
-          aria-label={sound ? "Mute sounds" : "Turn sounds on"}
-          aria-pressed={!sound}
-          className={styles.iconBtn}
-          onClick={toggleSound}
-          type="button"
-        >
-          <Icon name={sound ? "sound" : "mute"} />
-        </button>
         <a
           className={`${styles.cbtn} ${styles.cbtnSmall}`}
           data-sfx="POW!"

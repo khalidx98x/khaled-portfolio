@@ -5,13 +5,14 @@ import { allCases } from "@/lib/cases";
 
 export const metadata: Metadata = {
   title: "Case studies | Khaled Abdalqader",
-  robots: { index: false, follow: false }
+  description: "Product design case studies by Khaled Abdalqader: event platforms, dashboards, apps and stores.",
+  alternates: { canonical: "/case" }
 };
 
 export default function CaseIndexPage() {
   return (
     <div className={novelFonts}>
-      <CaseIndex cases={allCases()} homeHref="/preview/novel" />
+      <CaseIndex cases={allCases()} homeHref="/" />
     </div>
   );
 }

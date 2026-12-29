@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { complete } from "@/components/novel/quests";
 import { play } from "@/components/novel/sfx";
 import { novel } from "@/data/novel-site";
@@ -32,7 +32,7 @@ function Title({ className }: { className?: string }) {
 }
 
 /** Option 1: his room at night. The camera leans toward whatever you tap, and it lights up. */
-function DarkRoom() {
+export function DarkRoom({ actions = <Actions /> }: { actions?: ReactNode }) {
   const stage = useRef<HTMLDivElement>(null);
   const [pick, setPick] = useState<string | null>(null);
   const [warm, setWarm] = useState<string | null>(null);
@@ -103,7 +103,7 @@ function DarkRoom() {
       <div className={styles.roomCopy}>
         <Title />
         <p>{novel.hero.sub}</p>
-        <Actions />
+        {actions}
         <small>{room.hero.hint}</small>
       </div>
       <div aria-live="polite" className={styles.noteWrap}>

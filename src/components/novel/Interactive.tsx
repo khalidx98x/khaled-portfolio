@@ -302,6 +302,18 @@ export function About() {
             </li>
           ))}
         </ul>
+        <nav aria-label={a.findMe} className={styles.findMe}>
+          <span>{a.findMe}</span>
+          {a.links.map((l) => {
+            const away = l.href.startsWith("http") || l.href.endsWith(".pdf");
+            return (
+              <a href={l.href} key={l.k} onClick={() => play("tick")} rel={away ? "noreferrer" : undefined} target={away ? "_blank" : undefined}>
+                {l.k}
+                {l.k === "Email" || l.k === "Phone" ? <small>{l.v}</small> : null}
+              </a>
+            );
+          })}
+        </nav>
       </div>
     </div>
   );

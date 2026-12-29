@@ -10,6 +10,6 @@ export const walk = {
   man: `${A}man.webp`,
   title: "It's a long walk from idea to launch.",
   text: "I'm Khaled. I design the product, write the code, and stay until it ships. The lights by the river are my work.",
-  cta: { label: "See the work", href: "/preview/novel/case" },
+  cta: { label: "See the work", href: "/case" },
   contact: { label: "Write to me", href: `mailto:${portfolio.footer.email}` }
 };

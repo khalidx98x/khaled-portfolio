@@ -1,5 +1,5 @@
 /**
- * Copy for the graphic-novel site (/preview/novel).
+ * Copy for the site (the graphic-novel version, now the homepage).
  * Facts come from portfolio.ts and the Alt B3 exploration Khaled reviewed.
  * Numbers marked * are still to be confirmed by Khaled before launch.
  * DRAFT: Khaled to review every line.
@@ -13,16 +13,28 @@ export type QuestId = "cord" | "bonk" | "case" | "game" | "office" | "award" | "
 const shot = (id: string) => portfolio.projects.find((p) => p.id === id)?.media.src ?? "";
 const W = "/media/work/";
 
+/** [Khaled: mobile number with country code, e.g. "+90 5xx xxx xx xx". Empty hides the phone everywhere.] */
+const PHONE = "";
+
+/** Every way to reach him. Shown in About and in the paper-trail folder. */
+const links = [
+  { k: "LinkedIn", v: "the profile", href: "https://www.linkedin.com/in/khaled-a-4074a5184/" },
+  { k: "Resume", v: "PDF", href: "/resume.pdf" },
+  { k: "Email", v: portfolio.footer.email, href: `mailto:${portfolio.footer.email}` },
+  { k: "Phone", v: PHONE, href: `tel:${PHONE.replace(/\s/g, "")}` },
+  { k: "GitHub", v: "@khalidx98x", href: "https://github.com/khalidx98x" }
+].filter((l) => l.v !== "") as { k: string; v: string; href: string }[];
+
 export const novel = {
   name: "khaled",
   email: portfolio.footer.email,
 
   nav: [
-    { id: "cases", label: "Work", icon: "case", img: "/media/novel/icons/work.webp" },
-    { id: "story", label: "Process", icon: "pen", img: "/media/novel/icons/process.webp" },
-    { id: "about", label: "About", icon: "me", img: "/media/novel/icons/about.webp" },
-    { id: "play", label: "Play", icon: "pad", img: "/media/novel/icons/play.webp" },
-    { id: "contact", label: "Talk", icon: "chat", img: "/media/novel/icons/talk.webp" }
+    { id: "cases", label: "Work", icon: "case", img: "/media/novel/styles/journal/icons/work.webp" },
+    { id: "story", label: "Process", icon: "pen", img: "/media/novel/styles/journal/icons/process.webp" },
+    { id: "about", label: "About", icon: "me", img: "/media/novel/logo-avatar.webp" },
+    { id: "play", label: "Play", icon: "pad", img: "/media/novel/styles/journal/icons/play.webp" },
+    { id: "contact", label: "Talk", icon: "chat", img: "/media/novel/styles/journal/icons/talk.webp" }
   ] as { id: NovelSectionId; label: string; icon: string; img?: string }[],
 
   hero: {
@@ -41,8 +53,7 @@ export const novel = {
       { icon: "coin", value: 35, suffix: "K+", title: "Ticket sales", text: "Blink's shop, SXSW London 2025" },
       { icon: "badge", value: 79, title: "Live venues", text: "SXSW London 2025, on Blink" },
       { icon: "globe", value: 3, title: "Languages", text: "EN, TR, AR (yes, right-to-left)" }
-    ] as { icon: string; value: number; big?: string; prefix?: string; suffix?: string; title: string; text: string }[],
-    footnote: "Event figures are Blink's, for the whole platform."
+    ] as { icon: string; value: number; big?: string; prefix?: string; suffix?: string; title: string; text: string }[]
   },
 
   cases: {
@@ -50,15 +61,15 @@ export const novel = {
     title: "The case files",
     intro: "Pick an issue off the shelf.",
     items: [
-      { id: "tix", n: "01", thumb: "/media/novel/thumbs/tix.webp", title: "The Ticket Rush", client: "Blink for SXSW", cover: "tix", shot: shot("ticketing-commerce"), q: "Can SXSW sell under its own brand?", mess: "Tickets, badges and add-ons sold in three places.", move: "One white-label store and its admin: orders, payments, promotions, coupons, badges, fulfilment, access.", end: "Over 35,000 ticket sales at SXSW London 2025.", sfx: "KA-CHING", full: "/preview/novel/case/blink-shop" },
+      { id: "tix", n: "01", thumb: "/media/novel/thumbs/tix.webp", title: "The Ticket Rush", client: "Blink for SXSW", cover: "tix", shot: shot("ticketing-commerce"), q: "Can SXSW sell under its own brand?", mess: "Tickets, badges and add-ons sold in three places.", move: "One white-label store and its admin: orders, payments, promotions, coupons, badges, fulfilment, access.", end: "Over 35,000 ticket sales at SXSW London 2025.", sfx: "KA-CHING", full: "/case/blink-shop" },
       { id: "ds", n: "02", thumb: "/media/novel/thumbs/ds.webp", title: "The Legacy Dashboard", client: "Blink", cover: "ds", shot: shot("design-system"), q: "One system for every client?", mess: "Years of one-off screens, no shared rules.", move: "One token-based design system with a white-label layer for every client's brand.", end: "One design language for every client.", sfx: "CLICK" },
-      { id: "merge", n: "03", thumb: "/media/novel/thumbs/merge.webp", title: "Two Apps Enter", client: "Blink", cover: "merge", shot: `${W}cards/attendee-vip.png`, q: "Can two apps become one?", mess: "One app for the crowd, one for VIPs.", move: "I researched both, defined the personas and mapped what they share.", end: "One app design. Not launched yet.", sfx: "FWOOSH", full: "/preview/novel/case/blink-merge" },
-      { id: "oha", n: "04", thumb: "/media/novel/thumbs/oha.webp", title: "Sunday League", client: "OHA", cover: "oha", shot: "", q: "Pro stats for amateur football?", mess: "Group chats. Nobody remembers who scored.", move: "I lead the product design and build with the team: matches, verified results, teams, cups and stats, in EN, TR and AR.", end: "Launched August 2026. Redesign Ready for dev.", sfx: "GOAL!", full: "/preview/novel/case/oha" },
-      { id: "ops", n: "05", thumb: "/media/novel/thumbs/ops.webp", title: "Event Day", client: "Blink", cover: "ops", shot: shot("event-ops-app"), q: "Event day in one app?", mess: "Attendees, VIPs, sessions and access, scattered.", move: "End-to-end design of one operational app for organisers.", end: "Used by Blink's own staff at live events.", sfx: "BEEP", full: "/preview/novel/case/blink-ops" },
-      { id: "tab", n: "06", thumb: "/media/novel/thumbs/tab.webp", title: "The Table Bends", client: "Blink", cover: "", shot: shot("data-tables"), q: "A table for every team?", mess: "Every team wanted different columns.", move: "Flexible table workspaces with reusable logic and clear record states.", end: "One table pattern across the dashboard.", sfx: "SNAP", full: "/preview/novel/case/blink-tables" },
+      { id: "merge", n: "03", thumb: "/media/novel/thumbs/merge.webp", title: "Two Apps Enter", client: "Blink", cover: "merge", shot: `${W}cards/attendee-vip.png`, q: "Can two apps become one?", mess: "One app for the crowd, one for VIPs.", move: "I researched both, defined the personas and mapped what they share.", end: "One app design. Not launched yet.", sfx: "FWOOSH", full: "/case/blink-merge" },
+      { id: "oha", n: "04", thumb: "/media/novel/thumbs/oha.webp", title: "Sunday League", client: "OHA", cover: "oha", shot: "", q: "Pro stats for amateur football?", mess: "Group chats. Nobody remembers who scored.", move: "I lead the product design and build with the team: matches, verified results, teams, cups and stats, in EN, TR and AR.", end: "Launched August 2026. Redesign Ready for dev.", sfx: "GOAL!", full: "/case/oha" },
+      { id: "ops", n: "05", thumb: "/media/novel/thumbs/ops.webp", title: "Event Day", client: "Blink", cover: "ops", shot: shot("event-ops-app"), q: "Event day in one app?", mess: "Attendees, VIPs, sessions and access, scattered.", move: "End-to-end design of one operational app for organisers.", end: "Used by Blink's own staff at live events.", sfx: "BEEP", full: "/case/blink-ops" },
+      { id: "tab", n: "06", thumb: "/media/novel/thumbs/tab.webp", title: "The Table Bends", client: "Blink", cover: "", shot: shot("data-tables"), q: "A table for every team?", mess: "Every team wanted different columns.", move: "Flexible table workspaces with reusable logic and clear record states.", end: "One table pattern across the dashboard.", sfx: "SNAP", full: "/case/blink-tables" },
       { id: "solar", n: "07", thumb: "/media/novel/thumbs/solar.webp", title: "The Solar Maze", client: "Ramo Power", cover: "solar", shot: shot("solar-solutions"), q: "Make a huge range easy?", mess: "A huge product range nobody could navigate.", move: "Restructured around solutions, products, projects and the catalogue.", end: "+40% visitors, +10% conversion*", sfx: "ZAP" },
       { id: "zl", n: "08", thumb: "/media/novel/thumbs/zl.webp", title: "Apply, Try, Fly", client: "Z Learna", cover: "", shot: shot("z-learna"), q: "Choosing a course, as a story?", mess: "Students picked the wrong course, then left.", move: "A story-led journey: find it, try it, keep going with mentors.", end: "An all-in-one learning hub.", sfx: "WHEE" },
-      { id: "swispy", n: "??", thumb: "/media/novel/thumbs/swispy.webp", title: "Swispy", client: "Swispy", cover: "", shot: "/media/swispy/store-riso-hero-desktop.webp", q: "One shop, a store and a money system?", mess: "Orders, stock and money in tools that don't speak the language.", move: "I design and build it: multi-tenant, finance first, AR, EN and TR.", end: "Store live. The money system runs on one ledger.", sfx: "TO BE CONTINUED", open: true, full: "/preview/novel/case/swispy" }
+      { id: "swispy", n: "??", thumb: "/media/novel/thumbs/swispy.webp", title: "Swispy", client: "Swispy", cover: "", shot: "/media/swispy/store-riso-hero-desktop.webp", q: "One shop, a store and a money system?", mess: "Orders, stock and money in tools that don't speak the language.", move: "I design and build it: multi-tenant, finance first, AR, EN and TR.", end: "Store live. The money system runs on one ledger.", sfx: "TO BE CONTINUED", open: true, full: "/case/swispy" }
     ]
   },
 
@@ -116,7 +127,9 @@ export const novel = {
       { t: "Product designer", d: "Flows, systems, a team of three." },
       { t: "Product design engineer", d: "Design and code, same person. Now." }
     ],
-    years: "[Khaled: years in the field]",
+    years: "10+ years in the field.",
+    findMe: "Find me",
+    links,
     photo: "/media/portrait/khaled-jacket.webp",
     photoAlt: "Khaled Abdalqader in a white jacket",
     photoCap: "the real one. no beanie today.",
@@ -131,7 +144,7 @@ export const novel = {
   /** On the laptop: three windows, design, code and the AI in the loop. */
   laptop: {
     kicker: "on the laptop",
-    title: "Stickers on the lid",
+    title: "What I work with",
     intro: "Design on one side, code on the other, AI in between.",
     groups: [
       {
@@ -179,12 +192,7 @@ export const novel = {
     /** The folder: every way to find him, in one place. */
     folder: {
       tab: "khaled, everything",
-      items: [
-        { k: "GitHub", v: "@khalidx98x", href: "https://github.com/khalidx98x" },
-        { k: "LinkedIn", v: "the profile", href: "https://www.linkedin.com/in/khaled-a-4074a5184/" },
-        { k: "Resume", v: "PDF", href: "/resume.pdf" },
-        { k: "Email", v: portfolio.footer.email, href: `mailto:${portfolio.footer.email}` }
-      ] as { k: string; v: string; href: string }[]
+      items: links
     },
     cta: "See the repos",
     loading: "Asking GitHub…",
@@ -199,9 +207,19 @@ export const novel = {
   photos: {
     kicker: "off the clock",
     title: "Through the lens",
-    intro: "Shot on the iPhone. The first batch is on its way.",
+    intro: "Shot on the iPhone, off the clock.",
     empty: "Khaled's photo goes here",
-    items: [] as { src: string; cap: string }[],
+    items: [
+      { src: "/media/photos/dome-restaurant.webp", cap: "Dinner under a wooden dome, fire in the middle." },
+      { src: "/media/photos/snow-fire.webp", cap: "Blue hour, snow, one barrel of fire." },
+      { src: "/media/photos/wolf.webp", cap: "He saw me first." },
+      { src: "/media/photos/steam-train.webp", cap: "A small red steam train, waiting." },
+      { src: "/media/photos/castle.webp", cap: "Looking up at the towers." },
+      { src: "/media/photos/fog-road.webp", cap: "Road into the fog." },
+      { src: "/media/photos/blue-magpie.webp", cap: "A blue magpie, giving the side eye." },
+      { src: "/media/photos/red-panda.webp", cap: "Red panda, mid-climb." },
+      { src: "/media/photos/lovebirds.webp", cap: "Lovebirds. No caption needed." }
+    ] as { src: string; cap: string }[],
     slots: 6
   },
 

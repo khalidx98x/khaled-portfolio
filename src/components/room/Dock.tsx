@@ -74,7 +74,9 @@ function QuestRing() {
  * The floating bar. Icons swell toward the pointer, the current section gets
  * one sliding highlight, and the line under the bar shows how far down you are.
  */
-export function Dock() {
+type NavItem = { id: string; label: string; img?: string };
+
+export function Dock({ nav = room.nav, top = false }: { nav?: NavItem[]; top?: boolean }) {
   const bar = useRef<HTMLElement>(null);
   const [active, setActive] = useState("top");
 
@@ -85,7 +87,7 @@ export function Dock() {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       // the last section whose top has passed the middle of the screen
       const mid = window.innerHeight / 2;
-      setActive(room.nav.findLast((n) => (document.getElementById(n.id)?.getBoundingClientRect().top ?? Infinity) <= mid)?.id ?? "top");
+      setActive(nav.findLast((n) => (document.getElementById(n.id)?.getBoundingClientRect().top ?? Infinity) <= mid)?.id ?? "top");
       bar.current?.style.setProperty("--read", (max > 0 ? window.scrollY / max : 0).toFixed(4));
     };
     const on = () => { raf ||= requestAnimationFrame(read); };
@@ -95,16 +97,16 @@ export function Dock() {
       window.removeEventListener("scroll", on);
       cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [nav]);
 
-  // slide the highlight under the current item
+  // slide the highlight under the current item; above the first section there is none
   useEffect(() => {
     const el = bar.current;
     const move = () => {
-      const a = el?.querySelector<HTMLElement>('[aria-current="true"]');
-      if (!el || !a) return;
-      el.style.setProperty("--hx", `${a.offsetLeft}px`);
-      el.style.setProperty("--hw", `${a.offsetWidth}px`);
+      if (!el) return;
+      const a = el.querySelector<HTMLElement>('[aria-current="true"]');
+      el.style.setProperty("--hx", `${a?.offsetLeft ?? 0}px`);
+      el.style.setProperty("--hw", `${a?.offsetWidth ?? 0}px`);
     };
     move();
     void document.fonts.ready.then(move);
@@ -113,7 +115,7 @@ export function Dock() {
   }, [active]);
 
   const swell = (x: number | null) => {
-    bar.current?.querySelectorAll<HTMLElement>("a").forEach((a) => {
+    bar.current?.querySelectorAll<HTMLElement>("a:not([aria-label])").forEach((a) => {
       const b = a.getBoundingClientRect();
       const d = x === null ? 1 : Math.min(1, Math.abs(x - (b.left + b.width / 2)) / 120);
       a.style.setProperty("--s", (1 + (1 - d) * (1 - d) * 0.5).toFixed(3));
@@ -130,12 +132,19 @@ export function Dock() {
     >
       <QuestRing />
       <span aria-hidden="true" className={styles.dockMark} />
-      {room.nav.map((n) => (
+      {nav.map((n) => (
         <a aria-current={active === n.id ? "true" : undefined} href={`#${n.id}`} key={n.id} onClick={() => play("tick")}>
           <img alt="" height="32" src={n.img} width="32" />
           <span>{n.label}</span>
         </a>
       ))}
+      {top ? (
+        <a aria-label="Back to top" className={styles.dockTop} href="#top" onClick={() => play("tick")}>
+          <svg aria-hidden="true" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" viewBox="0 0 24 24">
+            <path d="M12 19V5m-7 7 7-7 7 7" />
+          </svg>
+        </a>
+      ) : null}
       <span aria-hidden="true" className={styles.dockRead} />
     </nav>
   );

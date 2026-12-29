@@ -11,7 +11,7 @@ import styles from "./room.module.css";
 const steps = novel.story.panels.map((p, i) => ({ ...p, shot: room.story.shots[i], alt: room.story.alts[i] }));
 
 /** Option 1: a page of wide film panels, with the line at the bottom like a subtitle. */
-function FilmPanels() {
+export function FilmPanels() {
   return (
     <ol className={styles.panels}>
       {steps.map((s) => (
