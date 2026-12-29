@@ -101,14 +101,13 @@ export function Icon({ name }: { name: string }) {
   );
 }
 
+/** Light by default; the lights stay off only if you pulled the cord before. */
 function initialDark() {
   try {
-    const saved = localStorage.getItem("novel-mode");
-    if (saved) return saved === "dark";
+    return localStorage.getItem("novel-mode") === "dark";
   } catch {
-    /* ignore */
+    return false;
   }
-  return window.matchMedia("(prefers-color-scheme: dark)").matches;
 }
 
 /** XP meter and quest log, plus the "quest complete" toast. */
