@@ -1,5 +1,7 @@
 # Project Context
 
+> Positioning, structure, and open content questions now live in `docs/BRIEF.md`, which supersedes the positioning and visual-direction notes below. The identity exploration lives at `/preview/identity`.
+
 ## Purpose & Direction
 
 This is a single-page personal product design portfolio for Khaled Abdalqader. It presents Khaled as a senior/product design lead focused on scalable event platforms, SaaS dashboards, design systems, and AI-assisted workflows.

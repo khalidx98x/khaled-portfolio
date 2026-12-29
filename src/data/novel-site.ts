@@ -210,7 +210,7 @@ export const novel = {
     title: "What I carry",
     intro: "Tap anything. The phone rings.",
     gear: [
-      { id: "phone", n: "iPhone 18 Pro", note: "Ring it to start a project. It's also the camera for the photos below.", call: true },
+      { id: "phone", n: "iPhone", note: "Ring it to start a project. It's also the camera for the photos below.", call: true },
       { id: "ipad", n: "iPad", note: "Where the doodles start. Pencil, not mouse." },
       { id: "id", n: "Designer ID", note: "Name, role, base. The lanyard is for event days.", card: true },
       { id: "sketchbook", n: "Sketchbook", note: "Flows and boxes before Figma." },

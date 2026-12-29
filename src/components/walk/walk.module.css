@@ -1,0 +1,269 @@
+/* The long walk: colours come from the painting. */
+.walk {
+  --ink: #0f1c2c;
+  --snow: #f1f5fa;
+  --coral: #ff8a73;
+  --pad: clamp(20px, 5vw, 84px);
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #26384d;
+  color: var(--snow);
+  font-family: var(--font-walk-body), sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.walk a:focus-visible,
+.walk button:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 4px;
+}
+
+.bar {
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px var(--pad);
+  text-shadow: 0 1px 10px rgb(15 28 44 / 0.7);
+}
+
+.bar b {
+  font-family: var(--font-walk-head), serif;
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.bar a {
+  padding: 10px 0;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid var(--coral);
+}
+
+.ledge {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-items: center;
+  height: max(100svh, 600px);
+  padding: 90px var(--pad) 40px;
+}
+
+.copy {
+  position: relative;
+  z-index: 3;
+  max-width: min(600px, 41vw);
+}
+
+/* a pool of night behind the words keeps them readable over the snow */
+.copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -130px -150px -120px -220px;
+  background: radial-gradient(closest-side, rgb(15 28 44 / 0.86), rgb(15 28 44 / 0.66) 55%, transparent);
+}
+
+.copy h1 {
+  margin: 0;
+  font-family: var(--font-walk-head), serif;
+  font-size: clamp(40px, 5vw, 82px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.copy p {
+  max-width: 40ch;
+  margin: 20px 0 0;
+  font-size: 20px;
+}
+
+.cta {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 15px 28px;
+  background: var(--coral);
+  color: #2a0f0a;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 3px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.cta:hover {
+  background: #ffa693;
+  transform: translateY(-2px);
+}
+
+/* ---------- the two of them ---------- */
+.pair {
+  --h: min(66svh, 47vw);
+  position: absolute;
+  right: calc(var(--pad) - 10px);
+  bottom: 3svh;
+  width: calc(var(--h) * 1.16);
+  height: calc(var(--h) * 1.2);
+}
+
+.wolf {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--h);
+  aspect-ratio: 1;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.wolf img,
+.wolf canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wolf canvas,
+.wolf[data-live] img {
+  opacity: 0;
+}
+
+.wolf[data-live] canvas {
+  opacity: 1;
+}
+
+/* paws and boots press into the snow */
+.wolf::before {
+  content: "";
+  position: absolute;
+  inset: 78% 0 -3%;
+  background:
+    radial-gradient(11% 13% at 32% 66%, rgb(16 30 50 / 0.85), transparent),
+    radial-gradient(12% 13% at 47% 79%, rgb(16 30 50 / 0.85), transparent),
+    radial-gradient(10% 11% at 65% 44%, rgb(16 30 50 / 0.75), transparent),
+    radial-gradient(10% 12% at 83% 55%, rgb(16 30 50 / 0.8), transparent),
+    radial-gradient(42% 34% at 62% 62%, rgb(24 44 72 / 0.5), transparent);
+}
+
+.man {
+  position: absolute;
+  right: 0;
+  bottom: 9%;
+  height: 100%;
+  width: auto;
+  filter: brightness(0.93) saturate(0.92);
+  transform-origin: 50% 100%;
+  animation: stand 5s ease-in-out infinite;
+}
+
+.pair::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -4%;
+  bottom: 6%;
+  width: 46%;
+  height: 8%;
+  background: radial-gradient(closest-side, rgb(16 30 50 / 0.75), transparent);
+}
+
+.steam {
+  position: absolute;
+  top: 30%;
+  left: 14%;
+  width: 17%;
+  height: 11%;
+  background: radial-gradient(closest-side, rgb(236 243 251 / 0.6), transparent);
+  border-radius: 50%;
+  opacity: 0;
+  animation: steam 5.03s ease-out infinite;
+}
+
+.hello span {
+  position: absolute;
+  top: -4%;
+  left: -6%;
+  padding: 8px 16px;
+  background: var(--snow);
+  color: var(--ink);
+  font-family: var(--font-walk-head), serif;
+  font-size: 19px;
+  white-space: nowrap;
+  border-radius: 14px 14px 3px 14px;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s, transform 0.3s, visibility 0.2s;
+}
+
+.wolf[data-pet] .hello span {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+.snow {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@keyframes stand {
+  50% { transform: scaleY(1.006) skewX(-0.35deg); }
+}
+
+@keyframes steam {
+  0%, 20% { opacity: 0; transform: translate(35%, 0) scale(0.3); }
+  34% { opacity: 0.85; }
+  70%, 100% { opacity: 0; transform: translate(-70%, -30%) scale(1.5); }
+}
+
+@media (max-width: 760px) {
+  .ledge {
+    align-items: start;
+    height: max(100svh, 720px);
+    padding-top: 92px;
+  }
+
+  .copy {
+    max-width: none;
+  }
+
+  .copy h1 {
+    font-size: clamp(34px, 10vw, 44px);
+  }
+
+  .copy p {
+    margin-top: 14px;
+    font-size: 18px;
+  }
+
+  .cta {
+    margin-top: 20px;
+  }
+
+  .pair {
+    --h: min(41svh, 84vw);
+    right: 2px;
+    bottom: 2svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .man,
+  .steam {
+    animation: none;
+  }
+}
